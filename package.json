@@ -1,0 +1,22 @@
+{
+  "name": "pottukoira-old-town",
+  "version": "2.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node sim-test.mjs && node audio-test.mjs && node net-test.mjs",
+    "build": "node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/jersey-10": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "peer": "^1.0.2",
+    "peerjs": "^1.5.5",
+    "playwright": "^1.66.1",
+    "three": "^0.187.0"
+  }
+}

@@ -1,0 +1,7 @@
+import {build} from 'esbuild';import fs from 'node:fs';
+const read=p=>fs.readFileSync(p,'utf8'), files={};
+for(const p of fs.readdirSync('art').filter(p=>!p.endsWith('json')&&!['town-sprites.png','spuke.png','box.png','cover.jpg','sprites.png','place0.webp','place1.webp'].includes(p))){const ext=p.split('.')[1]; files[p]=`data:${ext==='mp4'?'video/mp4':ext==='mp3'?'audio/mpeg':'image/'+(ext==='jpg'?'jpeg':ext)};base64,`+fs.readFileSync('art/'+p).toString('base64')}
+const license=['three','peerjs','@fontsource/jersey-10'].map(p=>read('node_modules/'+p+'/LICENSE')).join('\n')+'\nPatch PixelFX 5294518ce7c72e48b6100a744596e0acf57f2826 https://github.com/patch-gg/pixelfx\n'+read('vendor/pixelfx/LICENSE')+read('vendor/pixelfx/NOTICE.md');
+const js=(await build({entryPoints:['main.mjs'],bundle:true,minify:true,write:false,format:'iife',target:'es2022',legalComments:'inline'})).outputFiles[0].text;
+const font=fs.readFileSync('node_modules/@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2').toString('base64');
+const html=read('shell.html').replace('@FONT@',font).replace('@CODE@',()=>`const ASSETS=${JSON.stringify(files)};`+js.replace(/<\/script/gi,'<\\/script')).replace('@LICENSE@',()=>license);fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html',html);console.log('bytes',Buffer.byteLength(html));

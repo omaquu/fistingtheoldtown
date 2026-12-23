@@ -1,0 +1,17 @@
+node_modules/
+__pycache__/
+qa/
+originals/
+concepts/
+v1-backup/
+dist/
+*.zip
+Pottukoira-*.html
+Pottukoira-*.mp4
+art/box.png
+art/cover.jpg
+art/sprites.png
+art/spuke.png
+art/town-sprites.png
+art/place0.webp
+art/place1.webp
